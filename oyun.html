@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tahmin Oyunu</title>
+
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Tahmin Oyunu 🎮</h1>
+
+    <p>1 ile 10 arasında sayı tahmin et</p>
+
+    <input type="number" id="tahmin">
+    <button onclick="kontrol()">Tahmin Et</button>
+
+    <h2 id="sonuc"></h2>
+
+    <script>
+        var sayi = Math.floor(Math.random() * 10) + 1;
+
+        function kontrol() {
+            var tahmin = document.getElementById("tahmin").value;
+
+            if (tahmin == sayi) {
+                document.getElementById("sonuc").innerText = "Tebrikler bildin!";
+            } else {
+                document.getElementById("sonuc").innerText = "Yanlış tahmin!";
+            }
+        }
+    </script>
+    <button onclick="premiumAc()">Premium Aç 💰</button>
+    <button onclick="odeme()">Premium Satın Al 💳</button>
+
+</body>
+</html>
+<script>
+function premiumAc() {
+    localStorage.setItem("premium", "true");
+    alert("Premium aktif edildi! 😎");
+}
+</script>
+<script>
+function odeme() {
+    var cevap = confirm("Premium satın almak istiyor musun? (10 TL)");
+
+    if (cevap) {
+        localStorage.setItem("premium", "true");
+        alert("Satın alma başarılı! 🎉");
+    } else {
+        alert("Satın alma iptal edildi.");
+    }
+}
+</script>

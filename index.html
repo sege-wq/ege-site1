@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ege'nin Sitesi</title>
+
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            text-align: center;
+            font-family: Arial;
+        }
+    </style>
+
+</head>
+<body>
+
+    <h1>Kendini Tanıt</h1>
+
+    <input type="text" id="isim" placeholder="Adını yaz">
+    <button onclick="goster()">Göster</button>
+
+    <h2 id="sonuc"></h2>
+
+    <script>
+        function goster() {
+            var isim = document.getElementById("isim").value;
+            document.getElementById("sonuc").innerText =
+                "Merhaba " + isim + ", siteye hoş geldin!";
+        }
+    </script>
+<h1>Giriş Yap</h1>
+
+<input type="text" id="kullanici" placeholder="Kullanıcı adı">
+<br><br>
+
+<input type="password" id="sifre" placeholder="Şifre">
+<br><br>
+
+<button onclick="giris()">Giriş Yap</button>
+
+<h2 id="sonuc"></h2>
+<h1 id="mesaj"></h1>
+<button onclick="cikis()">Çıkış Yap</button>
+<button onclick="ipucu()">İpucu Al (Premium)</button>
+</body>
+</html>
+<script>
+    function goster() {
+        var isim = document.getElementById("isim").value;
+
+        if (isim == "") {
+            document.getElementById("sonuc").innerText = "Lütfen isim gir!";
+        } else {
+            document.getElementById("sonuc").innerText =
+                "Merhaba " + isim + ", siteye hoş geldin!";
+        }
+    }
+</script>
+<script>
+    function giris() {
+        var kullanici = document.getElementById("kullanici").value;
+        var sifre = document.getElementById("sifre").value;
+
+        if (kullanici == "ege" && sifre == "1234") {
+
+            localStorage.setItem("kullanici", kullanici);
+
+            window.location.href = "oyun.html";
+
+        } else {
+            document.getElementById("sonuc").innerText = "Hatalı giriş!";
+        }
+    }
+</script>
+<script>
+    var isim = localStorage.getItem("kullanici");
+    document.getElementById("mesaj").innerText = "Hoş geldin " + isim + " 😎";
+</script>
+<script>
+    function cikis() {
+        localStorage.removeItem("kullanici");
+        window.location.href = "index.html";
+    }
+</script>
+<script>
+    var sayi = Math.floor(Math.random() * 10) + 1;
+
+    function kontrol() {
+        var tahmin = document.getElementById("tahmin").value;
+
+        if (tahmin == sayi) {
+            document.getElementById("sonuc").innerText = "Tebrikler bildin!";
+        } else {
+            document.getElementById("sonuc").innerText = "Yanlış tahmin!";
+        }
+    }
+
+    function ipucu() {
+        var premium = localStorage.getItem("premium");
+
+        if (premium == "true") {
+            alert("Doğru sayı: " + sayi);
+        } else {
+            alert("Bu özellik premium! 💰");
+        }
+    }
+</script>
